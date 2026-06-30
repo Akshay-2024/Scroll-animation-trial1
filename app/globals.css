@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-purple: #1A0B2E;
+  --color-royal-purple-light: #2A1B3E;
+  --color-burgundy: #4A0E1C;
+  --color-burgundy-light: #6A1E2C;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3E5AB;
+  --color-gold-dark: #AA8222;
+  --color-rose-pink: #E8B4B8;
+  --color-ivory: #FFFFF0;
+  --color-amber-warm: #FFC000;
+
+  --font-cormorant: var(--font-cormorant), serif;
+  --font-cinzel: var(--font-cinzel), serif;
+  --font-playfair: var(--font-playfair), serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-royal-purple text-ivory font-poppins antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-cormorant font-normal;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-light via-gold to-gold-dark;
+  }
+  
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+
+  .glass-panel-gold {
+    @apply bg-royal-purple-light/40 backdrop-blur-lg border border-gold/30 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:border-gold/60 hover:shadow-[0_8px_32px_rgba(212,175,55,0.2)] transition-all duration-300;
+  }
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-royal-purple-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gold/50 rounded-full hover:bg-gold transition-colors;
+}
+
+/* Ensure the canvas hero section is sized perfectly */
+.canvas-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-container canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
